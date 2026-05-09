@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Perasaan Warna</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      overflow:hidden;
+      transition:1s;
+      background:#f5f5f5;
+    }
+
+    .container{
+      position:relative;
+      z-index:2;
+      text-align:center;
+      background:rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      padding:30px;
+      border-radius:20px;
+      color:white;
+      width:320px;
+    }
+
+    h1{
+      margin-bottom:20px;
+    }
+
+    input{
+      width:100%;
+      padding:12px;
+      border:none;
+      border-radius:10px;
+      outline:none;
+      font-size:16px;
+      text-align:center;
+    }
+
+    p{
+      margin-top:15px;
+      font-size:18px;
+    }
+
+    /* MODE TENANG */
+    .calm{
+      background:linear-gradient(to bottom,#4facfe,#00c6fb);
+    }
+
+    .wave{
+      position:absolute;
+      bottom:0;
+      width:200%;
+      height:200px;
+      background:rgba(255,255,255,0.3);
+      border-radius:43%;
+      animation:wave 8s linear infinite;
+    }
+
+    .wave2{
+      animation-duration:12s;
+      opacity:0.5;
+    }
+
+    @keyframes wave{
+      0%{
+        transform:translateX(0) rotate(0deg);
+      }
+      100%{
+        transform:translateX(-50%) rotate(360deg);
+      }
+    }
+
+    /* MODE MARAH */
+    .angry{
+      background:linear-gradient(to bottom,#ff0000,#660000);
+    }
+
+    .fire{
+      position:absolute;
+      width:15px;
+      height:15px;
+      background:orange;
+      border-radius:50%;
+      bottom:-20px;
+      animation:fireUp linear infinite;
+      opacity:0.8;
+    }
+
+    @keyframes fireUp{
+      0%{
+        transform:translateY(0) scale(1);
+        opacity:1;
+      }
+      100%{
+        transform:translateY(-100vh) scale(0);
+        opacity:0;
+      }
+    }
+
+    /* DEFAULT */
+    .default{
+      background:linear-gradient(to bottom,#dfe9f3,#ffffff);
+      color:#333;
+    }
+
+  </style>
+</head>
+<body class="default">
+
+  <div class="container">
+    <h1>🎭 Apa Perasaanmu?</h1>
+
+    <input type="text" id="moodInput" placeholder="contoh: marah / tenang">
+
+    <p id="text">Ketik perasaanmu...</p>
+  </div>
+
+  <script>
+    const input = document.getElementById("moodInput");
+    const body = document.body;
+    const text = document.getElementById("text");
+
+    function clearEffects(){
+      document.querySelectorAll(".wave, .wave2, .fire").forEach(el => el.remove());
+    }
+
+    input.addEventListener("input", () => {
+
+      const mood = input.value.toLowerCase();
+
+      clearEffects();
+
+      if(mood === "tenang"){
+
+        body.className = "calm";
+
+        text.innerHTML = "🌊 Kamu sedang merasa tenang";
+
+        // ombak
+        const wave1 = document.createElement("div");
+        wave1.classList.add("wave");
+
+        const wave2 = document.createElement("div");
+        wave2.classList.add("wave","wave2");
+
+        body.appendChild(wave1);
+        body.appendChild(wave2);
+
+      }
+
+      else if(mood === "marah"){
+
+        body.className = "angry";
+
+        text.innerHTML = "🔥 Kamu sedang merasa marah";
+
+        // api
+        for(let i=0; i<40; i++){
+
+          const fire = document.createElement("div");
+          fire.classList.add("fire");
+
+          fire.style.left = Math.random() * window.innerWidth + "px";
+
+          fire.style.animationDuration =
+            (2 + Math.random() * 3) + "s";
+
+          fire.style.width =
+            (10 + Math.random() * 20) + "px";
+
+          fire.style.height =
+            fire.style.width;
+
+          body.appendChild(fire);
+        }
+
+      }
+
+      else{
+
+        body.className = "default";
+
+        text.innerHTML = "✨ Perasaan belum dikenali";
+      }
+
+    });
+  </script>
+
+</body>
+</html>
